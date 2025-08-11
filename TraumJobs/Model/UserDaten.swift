@@ -8,7 +8,7 @@
 import Foundation
 
 struct UserDaten: Identifiable, Hashable {
-    var idUser = UUID()
+    var id = UUID()
     var username: String
     var email: String
     var geburtsdatum: String
