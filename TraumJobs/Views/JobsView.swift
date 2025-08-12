@@ -13,6 +13,7 @@ struct JobsView: View {
     @State var job: Job
     @Binding var showNewJob: Bool
     
+    
     var body: some View {
         NavigationStack {
             VStack {
@@ -21,9 +22,6 @@ struct JobsView: View {
                         JobAddView(jobs: jobs)
                     }
                     }
-                sheet(isPresented: $showNewJob) {
-                    JobAddView(showNewJob: showNewJob, jobs: jobs)
-                }
                 }
             }
             .navigationTitle("Jobs")
