@@ -14,13 +14,13 @@ struct NavigationView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             Tab("Home", systemImage: "house", value: 0) {
-                HomeScreen()
+                HomeScreen(showNewJob: .constant(false))
             }
             Tab("Favoriten", systemImage: "star", value: 1) {
-                Favoriten(jobs: .constant([]), job: Job(title: "Appentwickler", details: "Entwickle Apps für die Zukunft.", salary: 60000), showNewJob: .constant(true))
+                Favoriten(jobs: .constant([]), job: Job(title: "Appentwickler", details: "Entwickle Apps für die Zukunft.", salary: 60000), showNewJob: .constant(false))
             }
             Tab("Jobs", systemImage: "graduationcap.fill", value: 2) {
-                JobsView()
+                JobsView(jobs: .constant([]), job: Job(title: "Appentwickler", details: "Entwickle Apps für die Zukunft.", salary: 60000), showNewJob: .constant(false))
             }
             Tab("Settings", systemImage: "gearshape", value: 3) {
                 Settings()

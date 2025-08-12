@@ -17,13 +17,10 @@ struct Favoriten: View {
         NavigationStack {
             VStack {
                 List {
-                    ForEach($jobs) { job in
-                        JobAddView(jobs: jobs)
+//                    ForEach($jobs) { job in
+//                        JobsView(jobs: $jobs, job: Job, showNewJob: .constant(true))
+//                    }
                     }
-                    }
-                sheet(isPresented: $showNewJob) {
-                    JobAddView(showNewJob: showNewJob, jobs: jobs)
-                }
                 }
             }
             .navigationTitle("Favoriten")

@@ -10,15 +10,36 @@ import SwiftUI
 struct HomeScreen: View {
     
     @AppStorage(AsKeys.username.rawValue) var username: String = "Username"
+    @Binding var showNewJob: Bool
+        
     
     var body: some View {
         VStack {
-            Text("Hallo \(username)")
-            TextField("Gib deinen Usernamen ein:", text: $username)
+            NavigationStack {
+                Text("Hallo \(username)")
+                TextField("Gib deinen Usernamen ein:", text: $username)
+                Spacer()
+                Button {
+                    showNewJob.toggle()
+                } label: {
+                    Text("Hinzufügen")
+                        .padding()
+                        .padding(.horizontal, 8)
+                        .frame(maxWidth: .infinity)
+                        .background(Color.green.opacity(0.8))
+                        .foregroundColor(.black)
+                        .cornerRadius(10)
+                }
+                .padding()
+                .sheet(isPresented: $showNewJob) {
+                    JobAddView(showNewJob: true)
+                }
+                .navigationTitle("Home")
+            }
         }
     }
 }
 
 #Preview {
-    HomeScreen()
+    HomeScreen(showNewJob: .constant(false))
 }
