@@ -9,13 +9,12 @@ import Foundation
 import SwiftData
 
 @Model class Job: Identifiable {
-    var id = UUID()
+    var id: String = UUID().uuidString
     var title: String
     var details: String
     var salary: Int
     
-    init(id: UUID = UUID(), title: String, details: String, salary: Int) {
-        self.id = id
+    init(title: String, details: String, salary: Int) {
         self.title = title
         self.details = details
         self.salary = salary
