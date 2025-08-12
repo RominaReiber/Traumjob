@@ -1,0 +1,49 @@
+//
+//  JobAddView.swift
+//  TraumJobs
+//
+//  Created by Romina Reiber on 12.08.25.
+//
+
+import SwiftUI
+
+struct JobAddView: View {
+    
+    @State var jobTitel: String = ""
+    @State var jobDetails: String = ""
+    @State var jobSalary: Int = 0
+    @State var newJobSalary: String = ""
+    
+    @State var showNewJob: Bool = false
+    
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    
+    var body: some View {
+        VStack {
+            Form {
+                TextField("Job Titel", text: $jobTitel)
+                TextField("Job Beschreibung", text: $jobDetails)
+                TextField("Gehalt", text: $newJobSalary )
+                Button("Job hinzufügen") {
+                    guard !jobTitel.isEmpty && !jobDetails.isEmpty else {
+                        return
+                    }
+                    let newJob = Job(title: jobDetails, details: jobDetails, salary: jobSalary)
+                    
+                    context.insert(newJob)
+                    dismiss()
+                }
+                Button("Abbrechen", role: .cancel) {
+                showNewJob = false
+                }
+                .foregroundStyle(Color.red)
+            }
+        }
+    }
+}
+
+#Preview {
+    JobAddView()
+        .modelContainer(for: Job.self, inMemory: true)
+}
