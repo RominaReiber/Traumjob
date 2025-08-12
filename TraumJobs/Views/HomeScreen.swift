@@ -10,8 +10,8 @@ import SwiftUI
 struct HomeScreen: View {
     
     @AppStorage(AsKeys.username.rawValue) var username: String = "Username"
-    @Binding var showNewJob: Bool
-    @Query private var newJobs: [Job]
+    @State var showNewJob: Bool = false
+  //  @Query private var newJobs: [Job]
     
     var body: some View {
         VStack {
@@ -41,5 +41,5 @@ struct HomeScreen: View {
 }
 
 #Preview {
-    HomeScreen(showNewJob: .constant(false))
+    HomeScreen()
 }

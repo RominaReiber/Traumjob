@@ -10,8 +10,8 @@ import SwiftUI
 struct JobsView: View {
     
     @Binding var jobs: [Job]
-    @State var job: Job
-    @Binding var showNewJob: Bool
+    @State var job: Job = Job(title: "Developer", details: "Traumhafte Apps entwickeln", salary: 60000)
+    @State var showNewJob: Bool = false
     
     
     var body: some View {
@@ -29,5 +29,5 @@ struct JobsView: View {
 }
 
 #Preview {
-    JobsView(jobs: .constant([]), job: Job(title: "Appentwickler", details: "Entwickle Apps für die Zukunft.", salary: 60000), showNewJob: .constant(true))
+    JobsView(jobs: .constant([]))
 }

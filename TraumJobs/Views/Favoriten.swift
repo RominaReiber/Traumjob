@@ -10,8 +10,8 @@ import SwiftUI
 struct Favoriten: View {
     
     @Binding var jobs: [Job]
-    @State var job: Job
-    @Binding var showNewJob: Bool
+    @State var job: Job = Job(title: "Appentwickler", details: "Lebe deinen Traum", salary: 70000)
+    @State var showNewJob: Bool = false
     
     var body: some View {
         NavigationStack {
@@ -29,5 +29,5 @@ struct Favoriten: View {
 
 
 #Preview {
-    Favoriten(jobs: .constant([]), job: Job(title: "Appentwickler", details: "Entwickle Apps für die Zukunft.", salary: 60000), showNewJob: .constant(true))
+    Favoriten(jobs: .constant([]))
 }
