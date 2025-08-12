@@ -16,7 +16,10 @@ struct NavigationView: View {
             Tab("Home", systemImage: "house", value: 0) {
                 HomeScreen()
             }
-            Tab("Settings", systemImage: "gearshape", value: 1) {
+            Tab("Favoriten", systemImage: "star", value: 1) {
+                Favoriten(jobs: .constant([]), job: Job(title: "Appentwickler", details: "Entwickle Apps für die Zukunft.", salary: 60000), showNewJob: .constant(true))
+            }
+            Tab("Settings", systemImage: "gearshape", value: 2) {
                 Settings()
             }
         }

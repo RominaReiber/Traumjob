@@ -15,6 +15,7 @@ struct JobAddView: View {
     @State var newJobSalary: String = ""
     
     @State var showNewJob: Bool = false
+    @State var jobs = joblist
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -26,10 +27,10 @@ struct JobAddView: View {
                 TextField("Job Beschreibung", text: $jobDetails)
                 TextField("Gehalt", text: $newJobSalary )
                 Button("Job hinzufügen") {
-                    guard !jobTitel.isEmpty && !jobDetails.isEmpty else {
+                    guard !jobTitel.isEmpty, !jobDetails.isEmpty, let salaryInt = Int(newJobSalary) else {
                         return
                     }
-                    let newJob = Job(title: jobDetails, details: jobDetails, salary: jobSalary)
+                    let newJob = Job(title: jobDetails, details: jobDetails, salary: salaryInt)
                     
                     context.insert(newJob)
                     dismiss()
