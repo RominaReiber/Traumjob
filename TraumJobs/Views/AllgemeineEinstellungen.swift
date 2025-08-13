@@ -9,15 +9,15 @@ import SwiftUI
 
 struct AllgemeineEinstellungen: View {
     
-    @State var username: String
+    var userdaten: UserDaten
     
     
     var body: some View {
-        TextField("Username ändern:", text: $username)
+        //TextField("Username ändern:", text: username)
        // TextField("Emailadresse ändern:", tex )
     }
 }
 
 #Preview {
-    AllgemeineEinstellungen(username: "Max Mustermann")
+    AllgemeineEinstellungen(userdaten: UserDaten(username: "Max", email: "max.mustermann@web.de", geburtsdatum: "12.03.2006", wohnort: "Köln"))
 }

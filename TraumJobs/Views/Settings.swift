@@ -9,41 +9,44 @@ import SwiftUI
 
 struct Settings: View {
     
+    @Environment(\.colorScheme) var colorScheme
     @AppStorage(AsKeys.notifications.rawValue) private var notifications: Bool = true
     @State private var tempMode: Bool = false
     @State var path: NavigationPath = NavigationPath()
     @State var users: [UserDaten] = [UserDaten(username: "Max", email: "max.mustermann@web.de", geburtsdatum: "13.05.2006", wohnort: "Köln")]
     
     var body: some View {
-        NavigationStack(path: $path) {
-            List{
-                Section {
-                    ForEach(users) { user in
-                        NavigationLink(value: user) {
-                            AllgemeineEinstellungen(username: "Max Mustermann")
+        NavigationStack {
+            ZStack {
+                (tempMode
+                 ? Color(.green)
+                 : Color(.blue))
+                .ignoresSafeArea()
+                
+                List{
+                    Section {
+                        ForEach(users) { user in
+                            NavigationLink(destination: AllgemeineEinstellungen(userdaten: user)) {
+                                Text("Usersettings")
+                            }
                         }
                     }
-                }
-                ZStack {
-                    (tempMode ? Color.black : Color.white)
-                        .ignoresSafeArea()
                         VStack {
                             Toggle("Benachrichtigungen", isOn: $notifications)
-                            Toggle("DarkMode", isOn: $tempMode).foregroundStyle(tempMode ? Color.blue : Color.black)
+                            Divider()
+                            Toggle("DarkMode", isOn: $tempMode)
                                 .padding(8)
-                                
-                    }
+                        }
                 }
             }
-        }
-        
-        .navigationDestination(for: UserDaten.self) { user in
-            AllgemeineEinstellungen(username: "Max")
+            
+            .navigationDestination(for: UserDaten.self) { user in
+                AllgemeineEinstellungen(userdaten: user)
+            }
         }
     }
 }
    
-
 
 #Preview {
     Settings()

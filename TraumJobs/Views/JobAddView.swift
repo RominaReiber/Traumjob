@@ -14,7 +14,7 @@ struct JobAddView: View {
     @State var jobSalary: Int = 0
     @State var newJobSalary: String = ""
     
-    @State var showNewJob: Bool = false
+    @Binding var showNewJob: Bool
     @State var jobs = joblist
     
     @Environment(\.dismiss) private var dismiss
@@ -35,16 +35,17 @@ struct JobAddView: View {
                     context.insert(newJob)
                     dismiss()
                 }
-                Button("Abbrechen", role: .cancel) {
-                showNewJob = false
-                }
-                .foregroundStyle(Color.red)
+                Button("Abbrechen", role: .cancel) {showNewJob.toggle()}
+                    .foregroundStyle(Color.red)
+                
             }
+            
         }
     }
 }
 
+
 #Preview {
-    JobAddView()
+    JobAddView(showNewJob: .constant(.init()))
         .modelContainer(for: Job.self, inMemory: true)
 }

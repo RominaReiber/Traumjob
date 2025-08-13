@@ -11,29 +11,23 @@ struct HomeScreen: View {
     
     @AppStorage(AsKeys.username.rawValue) var username: String = "Username"
     @State var showNewJob: Bool = false
-  //  @Query private var newJobs: [Job]
+    @State var valideUsername: Bool = false
+  
     
     var body: some View {
         VStack {
             NavigationStack {
                 Text("Hallo \(username)")
-                TextField("Gib deinen Usernamen ein:", text: $username)
+//                if username != "Username" {
+//                    valideUsername.toggle()
+//                }
+                if !valideUsername {
+                    TextField("Gib deinen Usernamen ein:", text: $username)
+                }
+                
                 Spacer()
-                Button {
-                    showNewJob.toggle()
-                } label: {
-                    Text("Hinzufügen")
-                        .padding()
-                        .padding(.horizontal, 8)
-                        .frame(maxWidth: .infinity)
-                        .background(Color.green.opacity(0.8))
-                        .foregroundColor(.black)
-                        .cornerRadius(10)
-                }
-                .padding()
-                .sheet(isPresented: $showNewJob) {
-                    JobAddView(showNewJob: true)
-                }
+                
+    
                 .navigationTitle("Home")
             }
         }
