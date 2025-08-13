@@ -10,16 +10,17 @@ import SwiftData
 
 struct JobsView: View {
     
-    @Binding var jobs: [Job]
-    @State var job: Job = Job(title: "Developer", details: "Traumhafte Apps entwickeln", salary: 60000)
     @Query private var newJobs: [Job]
+    
+    @State var jobs: [Job] = joblist
+    @State var job: Job = Job(title: "Developer", details: "Traumhafte Apps entwickeln", salary: 60000)
     @State var showNewJob: Bool = false
     
     var body: some View {
         NavigationStack {
             VStack {
                 List {
-                    ForEach(jobs) { job in
+                    ForEach(newJobs) { job in
                         JobDetailView(job: job)
                     }
                     }
@@ -45,5 +46,5 @@ struct JobsView: View {
 }
 
 #Preview {
-    JobsView(jobs: .constant([]))
+    JobsView()
 }

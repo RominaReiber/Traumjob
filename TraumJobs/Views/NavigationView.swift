@@ -17,10 +17,10 @@ struct NavigationView: View {
                 HomeScreen()
             }
             Tab("Favoriten", systemImage: "star", value: 1) {
-                Favoriten(jobs: .constant([]))
+                Favoriten()
             }
             Tab("Jobs", systemImage: "graduationcap.fill", value: 2) {
-                JobsView(jobs: .constant([]))
+                JobsView()
             }
             Tab("Settings", systemImage: "gearshape", value: 3) {
                 Settings()
@@ -31,4 +31,5 @@ struct NavigationView: View {
 
 #Preview {
     NavigationView()
+        .modelContainer(for: [Job.self], inMemory: true)
 }

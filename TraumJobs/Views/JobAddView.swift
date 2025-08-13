@@ -9,6 +9,9 @@ import SwiftUI
 
 struct JobAddView: View {
     
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    
     @State var jobTitel: String = ""
     @State var jobDetails: String = ""
     @State var jobSalary: Int = 0
@@ -16,9 +19,7 @@ struct JobAddView: View {
     
     @Binding var showNewJob: Bool
     @State var jobs = joblist
-    
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var context
+
     
     var body: some View {
         VStack {

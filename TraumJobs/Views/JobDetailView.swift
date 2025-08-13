@@ -11,12 +11,21 @@ import SwiftUI
 struct JobDetailView: View {
     
     let job: Job
+    @State var isFavorit: Bool = false
     
     var body: some View {
-        VStack {
-            Text(job.title)
-            Text(job.details)
-            Text("\(String(job.salary))")
+        HStack {
+            VStack {
+                Text(job.title)
+                Text(job.details)
+                Text("\(String(job.salary))€")
+            }
+            Spacer()
+            Button {
+                isFavorit.toggle()
+            } label: {
+                Image(systemName: job.isFavorite ? "star.slash.fill" : "star.fill")
+            }.tint(job.isFavorite ? .yellow : .clear)
         }
     }
 }

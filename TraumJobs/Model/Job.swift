@@ -13,6 +13,7 @@ import SwiftData
     var title: String
     var details: String
     var salary: Int
+    var isFavorite: Bool = false
     
     init(title: String, details: String, salary: Int) {
         self.title = title
