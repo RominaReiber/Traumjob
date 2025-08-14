@@ -14,6 +14,9 @@ import SwiftData
     var details: String
     var salary: Int
     var isFavorite: Bool = false
+    @Relationship var skills: Skill = Skill(title: "Teamfähig")
+    
+   
     
     init(title: String, details: String, salary: Int) {
         self.title = title
