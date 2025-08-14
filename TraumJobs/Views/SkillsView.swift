@@ -11,6 +11,8 @@ import SwiftData
 struct SkillsView: View {
     
     @Environment(\.modelContext) private var context
+    @Query(sort: \Skill.title, order: .forward)
+        private var skills: [Skill]
     
     @State var skillTitle: String = ""
     
