@@ -34,7 +34,6 @@ struct JobAddView: View {
                     let newJob = Job(title: jobTitel, details: jobDetails, salary: salaryInt)
                     
                     context.insert(newJob)
-                    print(newJob.title)
                     dismiss()
 
                 }
