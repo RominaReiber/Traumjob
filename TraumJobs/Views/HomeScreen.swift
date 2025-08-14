@@ -8,31 +8,36 @@
 import SwiftUI
 
 struct HomeScreen: View {
-    
     @AppStorage(AsKeys.username.rawValue) var username: String = "Username"
     @State var showNewJob: Bool = false
     @State var valideUsername: Bool = false
   
-    
     var body: some View {
-        VStack {
-            NavigationStack {
+        NavigationStack {
+            VStack {
                 Text("Hallo \(username)")
-                if username != "Username" {
-                    //valideUsername.toggle()
-                }
+                
                 if !valideUsername {
                     TextField("Gib deinen Usernamen ein:", text: $username)
+                        .textFieldStyle(.roundedBorder)
+                        .padding()
                 }
                 
                 Spacer()
-                
-    
-                .navigationTitle("Home")
+            }
+            .navigationTitle("Home")
+            .onAppear {
+                valideUsername = username != "Username"
+            }
+            .onChange(of: username) { oldValue, newValue in
+                valideUsername = newValue != "Username"
+            }
+
             }
         }
     }
-}
+
+
 
 #Preview {
     HomeScreen()

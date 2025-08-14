@@ -29,7 +29,6 @@ struct Settings: View {
                     
                     Section {
                         Toggle("Benachrichtigungen", isOn: $notifications)
-                        Divider()
                         Toggle("DarkMode", isOn: $isDarkMode)
                     }
                 }
