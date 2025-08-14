@@ -11,7 +11,7 @@ import SwiftData
 struct JobsView: View {
     
     @Query private var newJobs: [Job]
-    
+    @Query(sort: \Job.title, order: .reverse) private var sortedJobs: [Job]
     
     @State var showNewJob: Bool = false
     

@@ -12,7 +12,7 @@ struct Favoriten: View {
     
     @Environment(\.modelContext) private var context
     
-    @Query(filter: #Predicate<Job> { $0.isFavorite == true })
+    @Query(filter: #Predicate<Job> { $0.isFavorite == true }, sort: \Job.title, order: .reverse)
         private var favoriteJobs: [Job]
     
        
@@ -27,7 +27,7 @@ struct Favoriten: View {
             }
         }
     }
-//
-//#Preview {
-//    Favoriten()
-//}
+
+#Preview {
+    Favoriten()
+}
