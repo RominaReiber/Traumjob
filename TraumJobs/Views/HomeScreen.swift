@@ -18,9 +18,9 @@ struct HomeScreen: View {
         VStack {
             NavigationStack {
                 Text("Hallo \(username)")
-//                if username != "Username" {
-//                    valideUsername.toggle()
-//                }
+                if username != "Username" {
+                    //valideUsername.toggle()
+                }
                 if !valideUsername {
                     TextField("Gib deinen Usernamen ein:", text: $username)
                 }
