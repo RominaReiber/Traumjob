@@ -6,26 +6,28 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct Favoriten: View {
     
-    @State var jobs = joblist
-    @State var job: Job = Job(title: "Appentwickler", details: "Lebe deinen Traum", salary: 70000)
-    @State var showNewJob: Bool = false
+    @Environment(\.modelContext) private var context
     
-    var body: some View {
-        NavigationStack {
-            VStack {
+    @Query(filter: #Predicate<Job> { $0.isFavorite == true })
+        private var favoriteJobs: [Job]
+    
+       
+        var body: some View {
+            NavigationStack {
                 List {
-                 
+                    ForEach(favoriteJobs) { job in
+                        JobDetailView(job: job)
                     }
                 }
+                .navigationTitle("Favoriten")
             }
-            .navigationTitle("Favoriten")
         }
     }
-
-
-#Preview {
-    Favoriten()
-}
+//
+//#Preview {
+//    Favoriten()
+//}

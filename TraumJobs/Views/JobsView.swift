@@ -13,7 +13,6 @@ struct JobsView: View {
     @Query private var newJobs: [Job]
     
     @State var jobs: [Job] = joblist
-    @State var job: Job = Job(title: "Developer", details: "Traumhafte Apps entwickeln", salary: 60000)
     @State var showNewJob: Bool = false
     
     var body: some View {

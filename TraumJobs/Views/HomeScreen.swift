@@ -15,28 +15,29 @@ struct HomeScreen: View {
     var body: some View {
         NavigationStack {
             VStack {
-                Text("Hallo \(username)")
-                
-                if !valideUsername {
-                    TextField("Gib deinen Usernamen ein:", text: $username)
-                        .textFieldStyle(.roundedBorder)
-                        .padding()
+                    Text("Hallo \(username)")
+                    
+                    if !valideUsername {
+                        TextField("Gib deinen Usernamen ein:", text: $username)
+                            .textFieldStyle(.roundedBorder)
+                            .padding()
+                    }
+                    
+                    Spacer()
+                    
+                    }
+                    .navigationTitle("Home")
+                    .onAppear {
+                        valideUsername = username != "Username"
+                    }
+                    .onChange(of: username) { oldValue, newValue in
+                        valideUsername = newValue != "Username"
+                    }
+                    
                 }
-                
-                Spacer()
-            }
-            .navigationTitle("Home")
-            .onAppear {
-                valideUsername = username != "Username"
-            }
-            .onChange(of: username) { oldValue, newValue in
-                valideUsername = newValue != "Username"
-            }
-
             }
         }
-    }
-
+    
 
 
 #Preview {
