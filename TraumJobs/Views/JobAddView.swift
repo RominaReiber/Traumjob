@@ -31,10 +31,12 @@ struct JobAddView: View {
                     guard !jobTitel.isEmpty, !jobDetails.isEmpty, let salaryInt = Int(newJobSalary) else {
                         return
                     }
-                    let newJob = Job(title: jobDetails, details: jobDetails, salary: salaryInt)
+                    let newJob = Job(title: jobTitel, details: jobDetails, salary: salaryInt)
                     
                     context.insert(newJob)
+                    print(newJob.title)
                     dismiss()
+
                 }
                 Button("Abbrechen", role: .cancel) {showNewJob.toggle()}
                     .foregroundStyle(Color.red)
@@ -47,6 +49,6 @@ struct JobAddView: View {
 
 
 #Preview {
-    JobAddView(showNewJob: .constant(.init()))
+    JobAddView(showNewJob: .constant(true))
         .modelContainer(for: Job.self, inMemory: true)
 }

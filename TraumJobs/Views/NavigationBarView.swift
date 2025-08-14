@@ -7,29 +7,30 @@
 
 import SwiftUI
 
-struct NavigationView: View {
+struct NavigationBarView: View {
     
     @State private var selectedTab = 0
     
     var body: some View {
-        TabView(selection: $selectedTab) {
-            Tab("Home", systemImage: "house", value: 0) {
+        TabView {
+            Tab("Home", systemImage: "house") {
                 HomeScreen()
             }
-            Tab("Favoriten", systemImage: "star", value: 1) {
+            Tab("Favoriten", systemImage: "star") {
                 Favoriten()
             }
-            Tab("Jobs", systemImage: "graduationcap.fill", value: 2) {
+            Tab("Jobs", systemImage: "graduationcap.fill") {
                 JobsView()
             }
-            Tab("Settings", systemImage: "gearshape", value: 3) {
-                Settings()
+            Tab("Settings", systemImage: "gearshape") {
+               Settings()
             }
         }
     }
 }
 
+
 #Preview {
-    NavigationView()
+    NavigationBarView()
         .modelContainer(for: [Job.self], inMemory: true)
 }

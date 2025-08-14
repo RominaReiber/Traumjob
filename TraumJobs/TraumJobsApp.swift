@@ -5,7 +5,7 @@ import SwiftData
 struct TraumJobsApp: App {
     var body: some Scene {
         WindowGroup {
-            NavigationView()
+            NavigationBarView()
                 .modelContainer(for: [Job.self])
         }
     }

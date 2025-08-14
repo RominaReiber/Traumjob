@@ -12,17 +12,15 @@ struct JobsView: View {
     
     @Query private var newJobs: [Job]
     
-    @State var jobs: [Job] = joblist
+    
     @State var showNewJob: Bool = false
     
     var body: some View {
         NavigationStack {
             VStack {
-                ScrollView {
-                    List {
-                        ForEach(newJobs) { job in
-                            JobDetailView(job: job)
-                        }
+                List {
+                    ForEach(newJobs) { job in
+                        JobDetailView(job: job)
                     }
                 }
                 Button {

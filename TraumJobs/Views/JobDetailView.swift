@@ -6,9 +6,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 
 struct JobDetailView: View {
+    
+    @Environment(\.modelContext) private var context
     
     let job: Job
     @State var isFavorit: Bool = false
@@ -22,10 +25,10 @@ struct JobDetailView: View {
             }
             Spacer()
             Button {
-                isFavorit.toggle()
+                job.isFavorite.toggle()
             } label: {
-                Image(systemName: job.isFavorite ? "star.slash.fill" : "star.fill")
-            }.tint(job.isFavorite ? .yellow : .clear)
+                Image(systemName: job.isFavorite ? "star.fill" : "star")
+            }.tint(job.isFavorite ? .yellow : .yellow)
         }
     }
 }
