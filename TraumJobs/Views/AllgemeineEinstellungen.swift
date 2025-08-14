@@ -6,18 +6,27 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct AllgemeineEinstellungen: View {
     
-    var userdaten: UserDaten
+    @Environment(\.modelContext) private var context
+    @Query private var aenderungUserDaten: [UserDaten]
+    
+    @State var name: String = ""
+    @State var emailAdresse: String = ""
+    @State  var number: String = ""
     
     
     var body: some View {
-        //TextField("Username ändern:", text: username)
-       // TextField("Emailadresse ändern:", tex )
+        VStack {
+            TextField("Username ändern:", text: $name)
+            TextField("Emailadresse ändern:", text: $emailAdresse)
+            TextField("Telefonnummer ändern:", text: $number)
+        }
     }
 }
 
 #Preview {
-    AllgemeineEinstellungen(userdaten: UserDaten(username: "Max", email: "max.mustermann@web.de", geburtsdatum: "12.03.2006", wohnort: "Köln"))
+    AllgemeineEinstellungen()
 }
