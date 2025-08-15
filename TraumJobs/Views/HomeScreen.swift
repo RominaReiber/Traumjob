@@ -32,11 +32,14 @@ struct HomeScreen: View {
                         .disabled(tempUsername.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         
                     } else {
+                        Spacer()
                         Text("Hallo \(username)")
                             .bold()
                             .font(.title2)
                     }
-                    Text("Herzliche Willkommen in deiner Traumjob-App. Wir finden das perfekte Match für dich.")
+                    Text("Herzliche Willkommen in deiner Traumjob-App.").font(.headline)
+                    Text("Wir finden das perfekte Match für dich.").font(.headline)
+                        .padding()
                     Image("Traumjob")
                     Spacer()
                 }
