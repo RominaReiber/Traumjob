@@ -10,4 +10,6 @@ import Foundation
 enum AsKeys: String {
     case username = "username"
     case notifications
+    case email = "email"
+    case number = "number"
 }

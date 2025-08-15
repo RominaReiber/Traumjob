@@ -20,13 +20,12 @@ struct Settings: View {
             NavigationStack {
                 List {
                     Section {
-                        ForEach(users) { user in
-                            NavigationLink(destination: AllgemeineEinstellungen(userdaten: user)) {
-                                Text("Usersettings")
-                            }
+                        NavigationLink {
+                            AllgemeineEinstellungen()
+                        } label: {
+                            Text("Usersettings")
                         }
                     }
-                    
                     Section {
                         Toggle("Benachrichtigungen", isOn: $notifications)
                         Toggle("DarkMode", isOn: $isDarkMode)
