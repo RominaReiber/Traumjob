@@ -6,12 +6,15 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct JobAddView: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Query(sort: \Skill.title) private var allSkills: [Skill]
     
+    @State private var selectedSkills: [Skill] = []
     @State var jobTitel: String = ""
     @State var jobDetails: String = ""
     @State var jobSalary: Int = 0
@@ -24,9 +27,48 @@ struct JobAddView: View {
     var body: some View {
         VStack {
             Form {
-                TextField("Job Titel", text: $jobTitel)
-                TextField("Job Beschreibung", text: $jobDetails)
-                TextField("Gehalt", text: $newJobSalary )
+                Section {
+                    TextField("Job Titel", text: $jobTitel)
+                    TextField("Job Beschreibung", text: $jobDetails)
+                    TextField("Gehalt", text: $newJobSalary )
+                }
+                Section(header: Text("Skills")) {
+                        Menu {
+                          ForEach(allSkills) { skill in
+                            Button {
+                              if !selectedSkills.contains(skill) {
+                                selectedSkills.append(skill)
+                              }
+                            } label: {
+                              Text(skill.title)
+                            }
+                          }
+                        } label: {
+                          HStack {
+                            Text("Add Skill")
+                            Spacer()
+                            Image(systemName: "plus.circle")
+                              .foregroundColor(.blue)
+                          }
+                        }
+                        if selectedSkills.isEmpty {
+                          Text("No skills selected yet")
+                            .foregroundColor(.secondary)
+                        } else {
+                          ForEach(selectedSkills) { skill in
+                            Text(skill.title)
+                              .swipeActions {
+                                Button(role: .destructive) {
+                                  if let index = selectedSkills.firstIndex(of: skill) {
+                                    selectedSkills.remove(at: index)
+                                  }
+                                } label: {
+                                  Label("Remove", systemImage: "trash")
+                                }
+                              }
+                          }
+                        }
+                      }
                 Button("Job hinzufügen") {
                     guard !jobTitel.isEmpty, !jobDetails.isEmpty, let salaryInt = Int(newJobSalary) else {
                         return
@@ -47,7 +89,10 @@ struct JobAddView: View {
 }
 
 
-#Preview {
-    JobAddView(showNewJob: .constant(true))
-        .modelContainer(for: Job.self, inMemory: true)
-}
+
+
+
+//#Preview {
+//    JobAddView(skills: [], showNewJob: .constant(true))
+//        .modelContainer(for: Job.self, inMemory: true)
+//}

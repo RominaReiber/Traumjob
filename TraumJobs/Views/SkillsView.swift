@@ -11,23 +11,37 @@ import SwiftData
 struct SkillsView: View {
         
         @Environment(\.modelContext) private var context
+        @Query(sort: \Skill.title) private var skills: [Skill]
         @State var skillTitle: String = ""
         
         var body: some View {
             VStack {
-                TextField("Skill Titel", text: $skillTitle)
-                
-                Button("Skill hinzufügen") {
-                    guard !skillTitle.isEmpty else { return }
-                    
-                    let newSkill = Skill(title: skillTitle)
-                    context.insert(newSkill)
-                    
-                    skillTitle = "" 
+                HStack {
+                    TextField("Skill Titel", text: $skillTitle)
+                    Button {
+                        guard !skillTitle.isEmpty else {
+                            return }
+                        let newSkill = Skill(title: skillTitle)
+                        context.insert(newSkill)
+                        print(skillTitle)
+                        skillTitle = ""
+                    } label: {
+                        Image(systemName: "plus.circle")
+                    }
+                    .padding()
                 }
-                .padding()
+                Divider()
+               List {
+                    VStack {
+                        ForEach(skills) { skill in
+                            Text(skill.title)
+                        }
+                  }
+                }
+                Spacer()
             }
             .padding()
+           .navigationTitle("Skills")
         }
     }
 

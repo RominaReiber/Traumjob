@@ -25,6 +25,9 @@ struct NavigationBarView: View {
             Tab("Settings", systemImage: "gearshape") {
                Settings()
             }
+            Tab("Skills", systemImage: "sparkles") {
+               SkillsView()
+            }
         }
     }
 }
