@@ -15,33 +15,35 @@ struct HomeScreen: View {
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                
-                if isEditing || username.isEmpty {
-                    TextField("Gib deinen Usernamen ein:", text: $tempUsername)
-                        .textFieldStyle(.roundedBorder)
-                        .padding()
-                    
-                    Button("Speichern") {
-                        username = tempUsername.trimmingCharacters(in: .whitespacesAndNewlines)
-                        isEditing = false
+            ZStack{
+                Rectangle()
+                    .fill(Color.mint)
+                    .frame(width: 500, height: 640)
+                VStack(spacing: 20) {
+                    if isEditing || username.isEmpty {
+                        TextField("Gib deinen Usernamen ein:", text: $tempUsername)
+                            .textFieldStyle(.roundedBorder)
+                            .padding()
+                        
+                        Button("Speichern") {
+                            username = tempUsername.trimmingCharacters(in: .whitespacesAndNewlines)
+                            isEditing = false
+                        }
+                        .disabled(tempUsername.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        
+                    } else {
+                        Text("Hallo \(username)")
+                            .bold()
+                            .font(.title2)
                     }
-                    .disabled(tempUsername.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    
-                } else {
-                    Text("Hallo \(username)")
-                    
-//                    Button("Bearbeiten") {
-//                        tempUsername = username
-//                        isEditing = true
-//                    }
+                    Text("Herzliche Willkommen in deiner Traumjob-App. Wir finden das perfekte Match für dich.")
+                    Image("Traumjob")
+                    Spacer()
                 }
-                
-                Spacer()
-            }
-            .navigationTitle("Home")
-            .onAppear {
-                tempUsername = username
+                .navigationTitle("Home")
+                .onAppear {
+                    tempUsername = username
+                }
             }
         }
     }

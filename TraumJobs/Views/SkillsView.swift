@@ -15,33 +15,37 @@ struct SkillsView: View {
         @State var skillTitle: String = ""
         
         var body: some View {
-            VStack {
-                HStack {
-                    TextField("Skill Titel", text: $skillTitle)
-                    Button {
-                        guard !skillTitle.isEmpty else {
-                            return }
-                        let newSkill = Skill(title: skillTitle)
-                        context.insert(newSkill)
-                        print(skillTitle)
-                        skillTitle = ""
-                    } label: {
-                        Image(systemName: "plus.circle")
-                    }
-                    .padding()
-                }
-                Divider()
-               List {
-                    VStack {
-                        ForEach(skills) { skill in
-                            Text(skill.title)
+            NavigationStack {
+                VStack {
+                    HStack {
+                        TextField("Skill Titel", text: $skillTitle)
+                        Button {
+                            guard !skillTitle.isEmpty else {
+                                return }
+                            let newSkill = Skill(title: skillTitle)
+                            context.insert(newSkill)
+                            print(skillTitle)
+                            skillTitle = ""
+                        } label: {
+                            Image(systemName: "plus.circle")
                         }
-                  }
+                        .padding()
+                    }
+                    Divider()
+                    List {
+                        VStack {
+                            ForEach(skills) { skill in
+                                Text(skill.title).listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                                    .padding()
+                                    Divider()
+                            }
+                        }
+                    }
+                   Spacer()
                 }
-                Spacer()
+                .padding()
+                .navigationTitle("Skills")
             }
-            .padding()
-           .navigationTitle("Skills")
         }
     }
 
