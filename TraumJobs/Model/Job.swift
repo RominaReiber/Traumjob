@@ -14,7 +14,7 @@ import SwiftData
     var details: String
     var salary: Int
     var isFavorite: Bool = false
-    @Relationship var skills: Skill = Skill(title: "Teamfähig")
+    @Relationship var skills: [Skill] = []
     
    
     

@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-
 struct HomeScreen: View {
     @AppStorage(AsKeys.username.rawValue) private var username: String = ""
     @State private var isEditing = false
